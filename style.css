@@ -43,12 +43,6 @@ button.main:hover{background:#954733}
 .tools button{padding:8px 10px;min-height:40px;font-size:14px}
 #stamps{background:var(--scarf);color:#fff6e2;border-radius:6px;padding:7px 11px;font-size:14px;width:138px;font-variant-numeric:tabular-nums;display:grid;gap:3px}
 #stamps span{display:flex;justify-content:space-between}#stamps b{font-weight:500}#stamps i{font-style:normal;font-weight:750;color:#f6d48a}#stamps .ok i{color:#a9d58f}
-.kit{position:absolute;left:16px;top:50%;transform:translateY(-50%);display:grid;gap:8px}
-.kit button{display:grid;justify-items:center;gap:3px;width:76px;padding:9px 6px 8px;font-size:14px;position:relative}
-.kit svg{width:34px;height:34px}
-.kit kbd{position:absolute;right:4px;top:4px;font-size:12px;padding:3px 5px}
-.kit [aria-pressed=true]{background:var(--gold);box-shadow:0 0 0 3px #fff6e2}
-#swing{display:none}
 #hint{position:absolute;left:16px;bottom:16px;background:rgba(51,33,31,.86);color:#fff6e2;border-radius:6px;padding:10px 14px;font-size:14px;max-width:290px;transition:opacity .6s}
 #hint.off{opacity:0}
 #dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff6e2;border:2px solid rgba(51,33,31,.75)}
@@ -58,12 +52,9 @@ kbd{font:700 14px/1 Figtree,sans-serif;background:var(--clay);color:#fff8ea;padd
 .touch #stick{display:block;position:absolute;left:22px;bottom:30px;width:124px;height:124px;border-radius:50%;background:rgba(246,237,216,.35);border:2px solid rgba(246,237,216,.75);pointer-events:auto;touch-action:none}
 #stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--paper)}
 .touch #jump{display:block;position:absolute;right:22px;bottom:46px;width:84px;height:84px;border-radius:50%;padding:0}
-.touch #swing:not([hidden]){display:block;position:absolute;right:112px;bottom:46px;width:76px;height:76px;border-radius:50%;padding:0;background:var(--gold)}
 .touch kbd{display:none}
 .touch #act{bottom:172px;white-space:nowrap}
 .touch #hint{bottom:auto;top:84px;max-width:190px}
-.touch .kit button{width:64px}
-.touch .kit{top:42%}
 
 /* dialogs */
 dialog{border:0;padding:0;color:var(--ink);background:var(--paper);overscroll-behavior:contain}
@@ -113,5 +104,5 @@ dialog::backdrop{background:rgba(40,24,22,.35)}
   #start .map{width:min(calc(100vw - 44px),56vh)}
   #panel{margin:auto 0 0;width:100vw;max-width:none;max-height:72dvh;border-radius:14px 14px 0 0}
 }
-@media (max-height:480px){.map{width:min(64vh,420px);min-width:210px}#start{justify-content:flex-start}.pin{font-size:11px;padding:4px 6px;min-height:28px}.tools{display:none}.kit{grid-auto-flow:column;top:84px;transform:none}.touch #act{bottom:24px}}
+@media (max-height:480px){.map{width:min(64vh,420px);min-width:210px}#start{justify-content:flex-start}.pin{font-size:11px;padding:4px 6px;min-height:28px}.tools{display:none}.touch #act{bottom:24px}}
 @media (prefers-reduced-motion:reduce){#wipe,#toast,#hint{transition:none}}
