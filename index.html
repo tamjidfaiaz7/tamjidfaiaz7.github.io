@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Sunzia Islam Mim, credit review officer and accounting graduate. Explore it as a 3D block world or read it as a page.">
 <meta name="theme-color" content="#3b2827">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23473533' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23e8c59c' d='M2 2h4v5H2z'/%3E%3Cpath fill='%23261616' d='M2 4h1v1H2zM5 4h1v1H5z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="at-start">
 <canvas id="world" aria-label="3D block world. Use the map or the page view for the same information as text."></canvas>
@@ -17,6 +17,7 @@
   <div class="corner">
     <button id="minimap" class="mini" aria-label="Open the map"><canvas width="200" height="200"></canvas></button>
     <div class="tools">
+      <button id="b-bag">Inventory</button>
       <button id="b-time">Sunset</button>
       <button id="b-sound" aria-pressed="true">Sound on</button>
       <button id="b-page">Page view</button>
@@ -24,6 +25,16 @@
     <div id="stamps" aria-label="Progress"></div>
   </div>
   <i id="dot" hidden></i>
+  <ul id="notes" aria-label="Keys">
+    <li><kbd>WASD</kbd>Walk</li>
+    <li><kbd>Shift</kbd>Run</li>
+    <li><kbd>Space</kbd>Jump</li>
+    <li><kbd>E</kbd>Read or pet</li>
+    <li><kbd>M</kbd>Map</li>
+    <li><kbd>B</kbd>Inventory</li>
+    <li><kbd>T</kbd>Day or night</li>
+    <li><kbd>Esc</kbd>Back</li>
+  </ul>
   <p id="hint"></p>
   <button id="act" hidden><kbd>E</kbd><span></span></button>
   <div id="stick" aria-hidden="true"><i></i></div>
@@ -31,13 +42,14 @@
 </div>
 
 <main id="start">
-  <header><h1 id="t-name"></h1><p id="t-role"></p></header>
+  <header><h1>Welcome to Sunzia’s World</h1></header>
   <div class="sheet"><div class="map" id="map"></div></div>
   <div class="go"><button id="b-walk" class="main">Start walking</button><button id="b-page2">Read as a page</button></div>
   <p class="tip">Pick a place on the map to go straight to its board.</p>
 </main>
 
 <dialog id="mapdlg" aria-label="Map"><div class="bar"><h2>Map</h2><button class="x">Close</button></div><div class="slot"></div></dialog>
+<dialog id="bag" aria-label="Inventory"><div class="bar"><h2>Inventory</h2><button class="x">Close</button></div><div id="bag-body"></div></dialog>
 <dialog id="panel" aria-labelledby="p-title"><div class="bar"><h2 id="p-title"></h2><button class="x">Close</button></div><div id="p-body"></div><div class="nav"><button id="p-prev"></button><button id="p-next"></button></div></dialog>
 <dialog id="page" aria-label="Page view"><div class="bar"><h2 id="pg-name"></h2><button class="x">Close</button></div><div id="pg-body"></div></dialog>
 <div id="wipe" aria-hidden="true"><span></span></div>
