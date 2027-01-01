@@ -43,7 +43,9 @@
 <div id="wipe" aria-hidden="true"><span></span></div>
 <p id="toast" role="status"></p>
 
-<script src="content.js"></script>
-<script src="game.js?v=4"></script>
+<script>
+// always fetch the newest files, so updates show up straight away
+for (const f of ['content.js', 'game.js']) { const s = document.createElement('script'); s.async = false; s.src = f + '?t=' + Math.floor(Date.now() / 60000); document.body.append(s); }
+</script>
 </body>
 </html>
